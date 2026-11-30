@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  CAPACITY_TYPE_LABELS, REGION_LABELS, REGION_FLAG,
+  CAPACITY_TYPE_ICONS, CAPACITY_TYPE_LABELS, REGION_LABELS, REGION_FLAG,
   BELGIUM_REGIONS, NETHERLANDS_REGIONS,
   type CapacityType, type Region,
 } from "@/types";
@@ -9,8 +9,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-const types: CapacityType[] = ["container", "roro", "dry_bulk", "tank", "cold_storage"];
-const icons: Record<CapacityType, string> = { container: "📦", roro: "🚗", dry_bulk: "⛵", tank: "🛢️", cold_storage: "❄️" };
+// Use the shared definitions so new capacity types (EV storage, truck parking,
+// warehouse) appear here automatically instead of breaking the type check.
+const types = Object.keys(CAPACITY_TYPE_LABELS) as CapacityType[];
+const icons = CAPACITY_TYPE_ICONS;
 
 export default function NewListingPage() {
   const router = useRouter();

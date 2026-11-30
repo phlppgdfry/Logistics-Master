@@ -57,7 +57,7 @@ Dit project simuleert de interne tooling die een ECS-planner en logistiek operat
 | **Backend** | .NET 10 · C# · ASP.NET Core | Hoofdvacature-eis |
 | **Architectuur** | Domain-Driven Design · Clean Architecture | Schaalbaar en testbaar |
 | **Real-time** | SignalR (WebSockets) | Live temperatuuralerts zonder polling |
-| **Frontend** | Angular 17 (Standalone Components) | Hoofdvacature-eis |
+| **Frontend** | Angular 22 (Standalone Components) | Hoofdvacature-eis |
 | **Tests** | xUnit · FluentAssertions (14 tests) | Kwaliteitsborging |
 | **Containerisatie** | Docker · Docker Compose · Nginx | Azure-ready, Kubernetes-klaar |
 | **API Docs** | Swagger / OpenAPI | `localhost:5000/swagger` |
@@ -68,7 +68,7 @@ Dit project simuleert de interne tooling die een ECS-planner en logistiek operat
 
 ```
 ┌───────────────────────────────────────────────────────┐
-│                Angular 17 Dashboard                    │
+│                Angular 22 Dashboard                    │
 │  ┌─────────────────┐ ┌──────────────┐ ┌────────────┐  │
 │  │ Trailer         │ │ Reefer       │ │ Brexit &   │  │
 │  │ Optimizer       │ │ Monitor      │ │ Douane     │  │

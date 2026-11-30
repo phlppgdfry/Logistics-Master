@@ -36,7 +36,7 @@
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
     "@types/uuid": "^11.0.0",
-    "postcss": "^8.5.15",
+    "postcss": "^8.5.23",
     "tailwindcss": "^4.3.0",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3"
@@ -44,5 +44,13 @@
   "allowScripts": {
     "@prisma/engines@7.8.0": true,
     "esbuild@0.28.0": true
+  },
+  "overrides": {
+    "effect": "^3.22.1",
+    "esbuild": "^0.28.1",
+    "nanoid": "^3.3.18",
+    "postcss": "^8.5.23",
+    "sharp": "^0.35.5",
+    "source-map-js": "^1.2.2"
   }
 }

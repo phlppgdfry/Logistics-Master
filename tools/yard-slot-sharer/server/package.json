@@ -1,7 +1,7 @@
 {
   "name": "yardex-server",
   "version": "1.0.0",
-  "description": "YardEx API — anonymous port capacity exchange for the Port of Zeebrugge",
+  "description": "YardEx API \u2014 anonymous port capacity exchange for the Port of Zeebrugge",
   "main": "src/index.js",
   "engines": {
     "node": ">=20"
@@ -29,5 +29,8 @@
   },
   "devDependencies": {
     "nodemon": "^3.0.3"
+  },
+  "overrides": {
+    "minimatch": "^11.0.1"
   }
 }
