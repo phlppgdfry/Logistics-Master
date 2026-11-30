@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, OnDestroy, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { ApiService } from '../shared/services/api.service';
@@ -6,10 +6,9 @@ import { SignalRService } from '../shared/services/signalr.service';
 import { ReeferContainer, CriticalAlert } from '../shared/models/reefer.model';
 
 @Component({
-  selector: 'app-reefer-monitor',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-reefer-monitor',
+    imports: [CommonModule],
+    template: `
     <div>
       <div class="section-header">
         <div>
@@ -18,45 +17,51 @@ import { ReeferContainer, CriticalAlert } from '../shared/models/reefer.model';
         </div>
         <span class="live-pill">● LIVE</span>
       </div>
-
-      <div *ngFor="let alert of alerts" class="crit-alert">
-        <span class="crit-icon">⚠</span>
-        <span>{{ alert.message }}</span>
-      </div>
-
-      <div class="reefer-grid">
-        <div *ngFor="let r of reefers" class="reefer-card" [class]="getCardClass(r)">
-          <div class="card-top">
-            <span class="cnum">{{ r.containerNumber }}</span>
-            <span class="status-pill" [class]="getPillClass(r)">{{ statusLabel(r.status) }}</span>
-          </div>
-          <div class="card-client">{{ r.client }} <span class="arrow">→</span> {{ r.destination }}</div>
-
-          <div class="temp-block">
-            <div class="temp-val" [class.temp-bad]="r.isOutOfRange">
-              {{ r.currentTemp | number:'1.1-1' }}<span class="temp-unit">°C</span>
-            </div>
-            <div class="temp-target">Doel: {{ r.targetTempMin }}° – {{ r.targetTempMax }}°C</div>
-          </div>
-
-          <div class="bar-wrap">
-            <div class="bar-track">
-              <div class="bar-fill" [style.width.%]="getBarPct(r)" [class]="getBarClass(r)"></div>
-            </div>
-          </div>
-
-          <div class="card-bottom">
-            <span *ngIf="r.isOutOfRange" class="deviation">
-              ↑ {{ r.deviationCelsius | number:'1.1-1' }}°C afwijking
-            </span>
-            <span *ngIf="!r.isOutOfRange" class="ok-text">Binnen bereik</span>
-            <span class="ts">{{ r.lastReading | date:'HH:mm:ss' }}</span>
-          </div>
+    
+      @for (alert of alerts; track alert) {
+        <div class="crit-alert">
+          <span class="crit-icon">⚠</span>
+          <span>{{ alert.message }}</span>
         </div>
+      }
+    
+      <div class="reefer-grid">
+        @for (r of reefers; track r) {
+          <div class="reefer-card" [class]="getCardClass(r)">
+            <div class="card-top">
+              <span class="cnum">{{ r.containerNumber }}</span>
+              <span class="status-pill" [class]="getPillClass(r)">{{ statusLabel(r.status) }}</span>
+            </div>
+            <div class="card-client">{{ r.client }} <span class="arrow">→</span> {{ r.destination }}</div>
+            <div class="temp-block">
+              <div class="temp-val" [class.temp-bad]="r.isOutOfRange">
+                {{ r.currentTemp | number:'1.1-1' }}<span class="temp-unit">°C</span>
+              </div>
+              <div class="temp-target">Doel: {{ r.targetTempMin }}° – {{ r.targetTempMax }}°C</div>
+            </div>
+            <div class="bar-wrap">
+              <div class="bar-track">
+                <div class="bar-fill" [style.width.%]="getBarPct(r)" [class]="getBarClass(r)"></div>
+              </div>
+            </div>
+            <div class="card-bottom">
+              @if (r.isOutOfRange) {
+                <span class="deviation">
+                  ↑ {{ r.deviationCelsius | number:'1.1-1' }}°C afwijking
+                </span>
+              }
+              @if (!r.isOutOfRange) {
+                <span class="ok-text">Binnen bereik</span>
+              }
+              <span class="ts">{{ r.lastReading | date:'HH:mm:ss' }}</span>
+            </div>
+          </div>
+        }
       </div>
     </div>
-  `,
-  styles: [`
+    `,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styles: [`
     .section-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
     .section-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
     .section-sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; }

@@ -1,13 +1,12 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ApiService } from '../shared/services/api.service';
 import { Shipment } from '../shared/models/shipment.model';
 
 @Component({
-  selector: 'app-customs-check',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-customs-check',
+    imports: [CommonModule],
+    template: `
     <div>
       <div class="section-header">
         <div>
@@ -19,56 +18,61 @@ import { Shipment } from '../shared/models/shipment.model';
           <span class="spill red">✗ {{ blockedCount }} geblokkeerd</span>
         </div>
       </div>
-
+    
       <div class="shipment-list">
-        <div *ngFor="let s of shipments" class="shipment-card" [class]="'card-' + s.status.toLowerCase()">
-
-          <div class="card-row">
-            <div class="ship-left">
-              <div class="ship-num">{{ s.shipmentNumber }}</div>
-              <div class="ship-client">{{ s.client }}</div>
+        @for (s of shipments; track s) {
+          <div class="shipment-card" [class]="'card-' + s.status.toLowerCase()">
+            <div class="card-row">
+              <div class="ship-left">
+                <div class="ship-num">{{ s.shipmentNumber }}</div>
+                <div class="ship-client">{{ s.client }}</div>
+              </div>
+              <div class="route-block">
+                <span class="flag">{{ flag(s.originCountry) }}</span>
+                <svg class="route-arrow" viewBox="0 0 20 8" fill="none">
+                  <path d="M0 4 H17 M13 1 L17 4 L13 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span class="flag">{{ flag(s.destinationCountry) }}</span>
+                @if (s.isUKBound) {
+                  <span class="brexit-chip">BREXIT</span>
+                }
+              </div>
+              <div class="ship-meta">
+                <span>{{ s.weightKg | number:'1.0-0' }} kg</span>
+                <span>€{{ s.goodsValueEur | number:'1.0-0' }}</span>
+              </div>
+              <div class="status-col">
+                <span class="status-pill" [class]="'pill-' + s.status.toLowerCase()">
+                  {{ statusLabel(s.status) }}
+                </span>
+              </div>
             </div>
-
-            <div class="route-block">
-              <span class="flag">{{ flag(s.originCountry) }}</span>
-              <svg class="route-arrow" viewBox="0 0 20 8" fill="none">
-                <path d="M0 4 H17 M13 1 L17 4 L13 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-              <span class="flag">{{ flag(s.destinationCountry) }}</span>
-              <span *ngIf="s.isUKBound" class="brexit-chip">BREXIT</span>
+            <div class="docs-row">
+              @for (d of allDocs; track d) {
+                <span
+                  class="doc-chip"
+                  [class.doc-ok]="hasDoc(s, d)"
+                  [class.doc-missing]="!hasDoc(s, d) && s.isUKBound">
+                  {{ d }}
+                </span>
+              }
             </div>
-
-            <div class="ship-meta">
-              <span>{{ s.weightKg | number:'1.0-0' }} kg</span>
-              <span>€{{ s.goodsValueEur | number:'1.0-0' }}</span>
-            </div>
-
-            <div class="status-col">
-              <span class="status-pill" [class]="'pill-' + s.status.toLowerCase()">
-                {{ statusLabel(s.status) }}
-              </span>
-            </div>
+            @if (s.blockReasons.length > 0) {
+              <div class="reasons">
+                @for (r of s.blockReasons; track r) {
+                  <div class="reason-row">
+                    <span class="reason-x">✗</span> {{ r }}
+                  </div>
+                }
+              </div>
+            }
           </div>
-
-          <div class="docs-row">
-            <span *ngFor="let d of allDocs"
-              class="doc-chip"
-              [class.doc-ok]="hasDoc(s, d)"
-              [class.doc-missing]="!hasDoc(s, d) && s.isUKBound">
-              {{ d }}
-            </span>
-          </div>
-
-          <div *ngIf="s.blockReasons.length > 0" class="reasons">
-            <div *ngFor="let r of s.blockReasons" class="reason-row">
-              <span class="reason-x">✗</span> {{ r }}
-            </div>
-          </div>
-        </div>
+        }
       </div>
     </div>
-  `,
-  styles: [`
+    `,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styles: [`
     .section-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
     .section-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
     .section-sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; }

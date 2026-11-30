@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TrailerViewComponent } from '../trailer-view/trailer-view.component';
 import { ReeferMonitorComponent } from '../reefer-monitor/reefer-monitor.component';
@@ -8,12 +8,11 @@ import { SignalRService } from '../shared/services/signalr.service';
 type ActiveTab = 'trailer' | 'reefer' | 'customs';
 
 @Component({
-  selector: 'app-dashboard',
-  standalone: true,
-  imports: [CommonModule, TrailerViewComponent, ReeferMonitorComponent, CustomsCheckComponent],
-  template: `
+    selector: 'app-dashboard',
+    imports: [CommonModule, TrailerViewComponent, ReeferMonitorComponent, CustomsCheckComponent],
+    template: `
     <div class="app-shell">
-
+    
       <!-- ── HEADER ── -->
       <header class="header">
         <div class="header-brand">
@@ -27,7 +26,7 @@ type ActiveTab = 'trailer' | 'reefer' | 'customs';
             <div class="brand-tagline">Supply Chain Intelligence · Zeebrugge</div>
           </div>
         </div>
-
+    
         <nav class="tab-nav">
           <button class="tab" [class.tab-active]="tab==='trailer'" (click)="tab='trailer'">
             <svg viewBox="0 0 20 20" fill="currentColor"><path d="M8 16.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zM15 16.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/><path d="M3 4a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h.01M14 4H5a1 1 0 0 0-1 1v8h11V5a1 1 0 0 0-1-1zM14 4l2.5 6H18a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-1"/></svg>
@@ -36,15 +35,19 @@ type ActiveTab = 'trailer' | 'reefer' | 'customs';
           <button class="tab" [class.tab-active]="tab==='reefer'" (click)="tab='reefer'">
             <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 2a1 1 0 0 1 1 1v1.323l3.954 1.582 1.599-.8a1 1 0 0 1 .894 1.79l-1.233.616 1.738 5.42a1 1 0 0 1-.285 1.05A3.989 3.989 0 0 1 15 15a3.989 3.989 0 0 1-2.667-1.019 1 1 0 0 1-.285-1.05l1.715-5.349L11 6.477V16h2a1 1 0 1 1 0 2H7a1 1 0 1 1 0-2h2V6.477L6.237 7.582l1.715 5.349a1 1 0 0 1-.285 1.05A3.989 3.989 0 0 1 5 15a3.989 3.989 0 0 1-2.667-1.019 1 1 0 0 1-.285-1.05l1.738-5.42-1.233-.617a1 1 0 0 1 .894-1.788l1.599.799L9 4.323V3a1 1 0 0 1 1-1z"/></svg>
             Koelcontainers
-            <span class="tab-badge" *ngIf="criticalCount > 0">{{ criticalCount }}</span>
+            @if (criticalCount > 0) {
+              <span class="tab-badge">{{ criticalCount }}</span>
+            }
           </button>
           <button class="tab" [class.tab-active]="tab==='customs'" (click)="tab='customs'">
             <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 0 1 2-2h4.586A2 2 0 0 1 12 2.586L15.414 6A2 2 0 0 1 16 7.414V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4zm2 6a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H7a1 1 0 0 1-1-1zm1 3a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2H7z"/></svg>
             Brexit & Douane
-            <span class="tab-badge tab-badge-warn" *ngIf="blockedCount > 0">{{ blockedCount }}</span>
+            @if (blockedCount > 0) {
+              <span class="tab-badge tab-badge-warn">{{ blockedCount }}</span>
+            }
           </button>
         </nav>
-
+    
         <div class="header-right">
           <div class="live-indicator" [class.live]="connected">
             <span class="live-dot"></span>{{ connected ? 'Live' : 'Offline' }}
@@ -52,7 +55,7 @@ type ActiveTab = 'trailer' | 'reefer' | 'customs';
           <div class="header-clock">{{ now | date:'HH:mm:ss' }}</div>
         </div>
       </header>
-
+    
       <!-- ── KPI BAR ── -->
       <div class="kpi-bar">
         <div class="kpi">
@@ -80,7 +83,7 @@ type ActiveTab = 'trailer' | 'reefer' | 'customs';
           <div class="kpi-l">Douane geblokkeerd</div>
         </div>
       </div>
-
+    
       <!-- ── CONTENT ── -->
       <main class="main">
         <div class="panel" [hidden]="tab !== 'trailer'">
@@ -93,15 +96,16 @@ type ActiveTab = 'trailer' | 'reefer' | 'customs';
           <app-customs-check (blockedCountChange)="blockedCount = $event"></app-customs-check>
         </div>
       </main>
-
+    
       <!-- ── FOOTER ── -->
       <footer class="footer">
         <span>ECS European Containers nv · Baron de Maerelaan 155 · 8380 Zeebrugge · +32 50 50 20 20</span>
         <span class="footer-stack">.NET 10 · Angular 17 · SignalR · DDD · Docker</span>
       </footer>
     </div>
-  `,
-  styles: [`
+    `,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styles: [`
     .app-shell { display: flex; flex-direction: column; min-height: 100vh; background: var(--bg-root); }
 
     /* ── Header ── */

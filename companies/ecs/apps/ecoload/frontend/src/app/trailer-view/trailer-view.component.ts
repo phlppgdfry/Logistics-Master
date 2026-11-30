@@ -1,13 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ApiService } from '../shared/services/api.service';
 import { ConsolidationResult, LoadedPallet } from '../shared/models/trailer.model';
 
 @Component({
-  selector: 'app-trailer-view',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-trailer-view',
+    imports: [CommonModule],
+    template: `
     <div>
       <div class="section-header">
         <div>
@@ -15,92 +14,107 @@ import { ConsolidationResult, LoadedPallet } from '../shared/models/trailer.mode
           <p class="section-sub">ConsolidationEngine · DDD · zwaar onderaan, licht bovenaan · 3m60 hoogte</p>
         </div>
         <button class="run-btn" (click)="runDemo()" [disabled]="loading">
-          <svg *ngIf="!loading" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9.555 7.168A1 1 0 0 0 8 8v4a1 1 0 0 0 1.555.832l3-2a1 1 0 0 0 0-1.664l-3-2z"/></svg>
-          <span class="spin" *ngIf="loading">⟳</span>
+          @if (!loading) {
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9.555 7.168A1 1 0 0 0 8 8v4a1 1 0 0 0 1.555.832l3-2a1 1 0 0 0 0-1.664l-3-2z"/></svg>
+          }
+          @if (loading) {
+            <span class="spin">⟳</span>
+          }
           {{ loading ? 'Optimaliseren…' : 'Demo Optimalisatie' }}
         </button>
       </div>
-
+    
       <!-- Stats -->
-      <div *ngIf="result" class="stats-grid">
-        <div class="stat">
-          <div class="stat-val">{{ result.trailer.volumeUtilizationPct }}%</div>
-          <div class="stat-label">Volume benut</div>
-          <div class="stat-bar"><div class="stat-fill" [style.width.%]="result.trailer.volumeUtilizationPct"></div></div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">{{ result.trailer.loadedPallets.length }}<span class="stat-of">/{{ result.trailer.loadedPallets.length + result.unassignedPallets.length }}</span></div>
-          <div class="stat-label">Pallets geladen</div>
-        </div>
-        <div class="stat stat-eco">
-          <div class="stat-val">{{ result.estimatedCo2SavedKg | number:'1.0-0' }} kg</div>
-          <div class="stat-label">CO₂ bespaard</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">{{ result.trailer.totalWeightKg | number:'1.0-0' }}</div>
-          <div class="stat-label">kg totaalgewicht</div>
-        </div>
-      </div>
-
-      <!-- Summary -->
-      <div *ngIf="result" class="summary-bar">
-        <span class="trailer-tag">{{ result.trailer.trailerNumber }}</span>
-        <span class="dest-tag">→ {{ result.trailer.destination }}</span>
-        <span class="height-tag">⬍ Super Mega Trailer 3m60</span>
-        <span class="summary-text">{{ result.optimizationSummary }}</span>
-      </div>
-
-      <!-- Visual Bay -->
-      <div *ngIf="result" class="bay-section">
-        <div class="bay-label">
-          <span>Laadruimte (bovenaanzicht · {{ result.trailer.loadedPallets.length }} pallets)</span>
-        </div>
-        <div class="bay-frame">
-          <div class="bay-grid">
-            <div
-              *ngFor="let lp of result.trailer.loadedPallets"
-              class="pallet"
-              [class]="'cargo-' + lp.pallet.cargoType.toLowerCase()"
-              [style.height.px]="palletH(lp)"
-              [title]="palletTip(lp)"
-            >
-              <span class="pallet-cl">{{ lp.pallet.client.split(' ')[0] }}</span>
-              <span class="pallet-wt">{{ lp.pallet.weightKg | number:'1.0-0' }}kg</span>
-            </div>
+      @if (result) {
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-val">{{ result.trailer.volumeUtilizationPct }}%</div>
+            <div class="stat-label">Volume benut</div>
+            <div class="stat-bar"><div class="stat-fill" [style.width.%]="result.trailer.volumeUtilizationPct"></div></div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">{{ result.trailer.loadedPallets.length }}<span class="stat-of">/{{ result.trailer.loadedPallets.length + result.unassignedPallets.length }}</span></div>
+            <div class="stat-label">Pallets geladen</div>
+          </div>
+          <div class="stat stat-eco">
+            <div class="stat-val">{{ result.estimatedCo2SavedKg | number:'1.0-0' }} kg</div>
+            <div class="stat-label">CO₂ bespaard</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">{{ result.trailer.totalWeightKg | number:'1.0-0' }}</div>
+            <div class="stat-label">kg totaalgewicht</div>
           </div>
         </div>
-
-        <div class="legend">
-          <span class="leg cargo-fmcg">FMCG</span>
-          <span class="leg cargo-ambient">Ambient</span>
-          <span class="leg cargo-chilled">Gekoeld</span>
-          <span class="leg cargo-frozen">Diepvries</span>
+      }
+    
+      <!-- Summary -->
+      @if (result) {
+        <div class="summary-bar">
+          <span class="trailer-tag">{{ result.trailer.trailerNumber }}</span>
+          <span class="dest-tag">→ {{ result.trailer.destination }}</span>
+          <span class="height-tag">⬍ Super Mega Trailer 3m60</span>
+          <span class="summary-text">{{ result.optimizationSummary }}</span>
         </div>
-      </div>
-
+      }
+    
+      <!-- Visual Bay -->
+      @if (result) {
+        <div class="bay-section">
+          <div class="bay-label">
+            <span>Laadruimte (bovenaanzicht · {{ result.trailer.loadedPallets.length }} pallets)</span>
+          </div>
+          <div class="bay-frame">
+            <div class="bay-grid">
+              @for (lp of result.trailer.loadedPallets; track lp) {
+                <div
+                  class="pallet"
+                  [class]="'cargo-' + lp.pallet.cargoType.toLowerCase()"
+                  [style.height.px]="palletH(lp)"
+                  [title]="palletTip(lp)"
+                  >
+                  <span class="pallet-cl">{{ lp.pallet.client.split(' ')[0] }}</span>
+                  <span class="pallet-wt">{{ lp.pallet.weightKg | number:'1.0-0' }}kg</span>
+                </div>
+              }
+            </div>
+          </div>
+          <div class="legend">
+            <span class="leg cargo-fmcg">FMCG</span>
+            <span class="leg cargo-ambient">Ambient</span>
+            <span class="leg cargo-chilled">Gekoeld</span>
+            <span class="leg cargo-frozen">Diepvries</span>
+          </div>
+        </div>
+      }
+    
       <!-- Unassigned -->
-      <div *ngIf="result && result.unassignedPallets.length > 0" class="unassigned">
-        <span class="ua-num">{{ result.unassignedPallets.length }} pallets</span>
-        niet ingepast — extra trailer vereist
-      </div>
-
-      <!-- Empty state -->
-      <div *ngIf="!result && !loading" class="empty">
-        <div class="empty-icon">
-          <svg viewBox="0 0 64 64" fill="none">
-            <rect x="4" y="28" width="56" height="24" rx="4" fill="#2d1a22" stroke="#8D1D45" stroke-width="2"/>
-            <rect x="8" y="22" width="40" height="8" rx="2" fill="#8D1D45" opacity=".6"/>
-            <circle cx="16" cy="56" r="5" fill="#8D1D45"/>
-            <circle cx="48" cy="56" r="5" fill="#8D1D45"/>
-            <path d="M60 36 L60 52" stroke="#F8CE3E" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+      @if (result && result.unassignedPallets.length > 0) {
+        <div class="unassigned">
+          <span class="ua-num">{{ result.unassignedPallets.length }} pallets</span>
+          niet ingepast — extra trailer vereist
         </div>
-        <p class="empty-title">Klik op "Demo Optimalisatie"</p>
-        <p class="empty-sub">De ConsolidationEngine sorteert 28 demo-pallets op gewicht & dichtheid<br>voor maximale benutting van de ECS Super Mega Trailer (3m60).</p>
-      </div>
+      }
+    
+      <!-- Empty state -->
+      @if (!result && !loading) {
+        <div class="empty">
+          <div class="empty-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="4" y="28" width="56" height="24" rx="4" fill="#2d1a22" stroke="#8D1D45" stroke-width="2"/>
+              <rect x="8" y="22" width="40" height="8" rx="2" fill="#8D1D45" opacity=".6"/>
+              <circle cx="16" cy="56" r="5" fill="#8D1D45"/>
+              <circle cx="48" cy="56" r="5" fill="#8D1D45"/>
+              <path d="M60 36 L60 52" stroke="#F8CE3E" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="empty-title">Klik op "Demo Optimalisatie"</p>
+          <p class="empty-sub">De ConsolidationEngine sorteert 28 demo-pallets op gewicht & dichtheid<br>voor maximale benutting van de ECS Super Mega Trailer (3m60).</p>
+        </div>
+      }
     </div>
-  `,
-  styles: [`
+    `,
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styles: [`
     .section-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
     .section-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
     .section-sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; }
