@@ -1,0 +1,29 @@
+name: Problem or confusing workflow
+description: Report a reproducible problem, broken link or unclear step.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. For a standalone demo, prefer its own issue tracker (see CONTRIBUTING.md).
+        Use synthetic examples; do not include credentials, customer data or internal company material.
+  - type: input
+    id: project
+    attributes:
+      label: Project, folder or page
+      description: Include the exact URL or folder and commit/version if known.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: What were you trying to do, and which steps did you take?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed result
+      description: Include the browser/platform where relevant. Sanitized screenshots are welcome.
+    validations:
+      required: true
