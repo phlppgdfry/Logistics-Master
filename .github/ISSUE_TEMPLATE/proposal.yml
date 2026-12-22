@@ -1,0 +1,23 @@
+name: Focused improvement
+description: Propose a small improvement to a logistics workflow or this portfolio.
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Affected project or page
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+      description: Who encounters this, and what is difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Smallest useful change
+      description: Describe the proposed behavior and how someone could verify it helps.
+    validations:
+      required: true

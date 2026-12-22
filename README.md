@@ -4,7 +4,18 @@
 
 This repository turns logistics problems—yard capacity, ETA uncertainty, terminal delays, empty mileage and operational visibility—into working prototypes, data models and decision-support tools. It is a portfolio and learning repository: each item clearly represents either a runnable prototype, a case study or research.
 
-> Looking for a quick tour? Start with the five projects below. For the scope of company-specific material, read the [public-source and independence notice](./DISCLAIMER.md).
+> Looking for a quick tour? Try a browser demo below, then explore the source. For the scope of company-specific material, read the [public-source and independence notice](./DISCLAIMER.md).
+
+## Try a project in your browser
+
+| Project | Try it | What to explore |
+|---|---|---|
+| Terminal Operations Simulator | [Open the guided tour](https://phlppgdfry.github.io/terminal-operating-system-sim/?tour) | Compare yard strategies, interrupt a crane and change gate capacity in a browser simulation. |
+| PortPulse | [Open the interactive demo](https://phlppgdfry.github.io/portpulse/) | Explore terminal waiting times, congestion and contractor comparisons. |
+
+These links open the standalone projects. Their current versions may differ from the snapshots collected here. They are demonstrations and portfolio work.
+
+**Help improve a workflow:** [report a problem or confusing step](https://github.com/phlppgdfry/Logistics-Master/issues/new/choose). New here? Read the [contribution guide](CONTRIBUTING.md) for a small first contribution and the right place to send it.
 
 ## Start here
 
@@ -51,6 +62,6 @@ The code and documentation are published under the repository's [Professional Po
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/philippegodfroy/) · [GitHub](https://github.com/phlppgdfry) · [philippegodfroy.com](https://philippegodfroy.com)
+[LinkedIn](https://www.linkedin.com/in/philippe-godfroy/) · [GitHub](https://github.com/phlppgdfry) · [philippegodfroy.com](https://philippegodfroy.com)
 
 Built and maintained by Philippe Godfroy.

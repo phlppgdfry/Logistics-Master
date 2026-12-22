@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Terminal Operations Simulator
+    url: https://github.com/phlppgdfry/terminal-operating-system-sim/issues
+    about: Report problems with the standalone simulator here.
+  - name: PortPulse
+    url: https://github.com/phlppgdfry/portpulse/issues
+    about: Report problems with the standalone PortPulse demo here.
