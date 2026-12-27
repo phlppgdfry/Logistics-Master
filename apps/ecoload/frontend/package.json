@@ -25,5 +25,11 @@
     "@angular/compiler-cli": "^22.3.0",
     "playwright": "^1.60.0",
     "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "@angular-devkit/build-angular": {
+      "http-proxy-middleware": "4.2.2",
+      "terser": "5.51.3"
+    }
   }
 }

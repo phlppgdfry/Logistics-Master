@@ -46,6 +46,9 @@
     "esbuild@0.28.0": true
   },
   "overrides": {
+    "prisma": {
+      "mysql2": "3.25.0"
+    },
     "effect": "^3.22.1",
     "esbuild": "^0.28.1",
     "nanoid": "^3.3.18",
