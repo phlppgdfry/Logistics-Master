@@ -1,0 +1,82 @@
+name: Dependency quality
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/dependency-quality.yml"
+      - "apps/ecoload/frontend/**"
+      - "companies/ecs/apps/ecoload/frontend/**"
+      - "apps/yardexx/**"
+      - "apps/yardex/server/**"
+      - "tools/yard-slot-sharer/server/**"
+      - "tools/portpulse/**"
+      - "tools/delay-dna/**"
+  pull_request:
+    paths:
+      - ".github/workflows/dependency-quality.yml"
+      - "apps/ecoload/frontend/**"
+      - "companies/ecs/apps/ecoload/frontend/**"
+      - "apps/yardexx/**"
+      - "apps/yardex/server/**"
+      - "tools/yard-slot-sharer/server/**"
+      - "tools/portpulse/**"
+      - "tools/delay-dna/**"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - directory: tools/portpulse
+            build: true
+            prisma: false
+          - directory: tools/delay-dna
+            build: true
+            prisma: false
+          - directory: apps/yardexx
+            build: true
+            prisma: true
+          - directory: apps/yardex/server
+            build: false
+            prisma: false
+          - directory: tools/yard-slot-sharer/server
+            build: false
+            prisma: false
+          - directory: apps/ecoload/frontend
+            build: true
+            prisma: false
+          - directory: companies/ecs/apps/ecoload/frontend
+            build: true
+            prisma: false
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Synthetic loopback configuration for compilation; no database is provisioned.
+      DATABASE_URL: postgresql://portfolio:portfolio@127.0.0.1:5432/portfolio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: ${{ matrix.directory }}/package-lock.json
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Audit production and development dependencies
+        run: npm audit --audit-level=low
+      - name: Generate the local Prisma client
+        if: matrix.prisma
+        run: ./node_modules/.bin/prisma generate
+      - name: Build the application
+        if: matrix.build
+        run: npm run build
