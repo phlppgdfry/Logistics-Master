@@ -1,13 +1,15 @@
 {
   "name": "portpulse",
   "version": "1.0.0",
-  "description": "Dead Time Analytics for port terminals — real-time operational intelligence for Zeebrugge and beyond",
+  "description": "Local CSV waiting-time analysis and an explicitly synthetic port terminal demo",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:unit": "node --experimental-strip-types --test tests/unit/*.test.mjs",
+    "test:e2e": "npm run test:unit && npm run build && playwright test"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -29,6 +31,7 @@
     "tailwindcss": "^3.4.15",
     "typescript": "~5.6.2",
     "typescript-eslint": "^8.74.0",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "@playwright/test": "1.65.1"
   }
 }

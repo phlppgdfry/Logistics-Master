@@ -11,7 +11,7 @@ This repository turns logistics problems—yard capacity, ETA uncertainty, termi
 | Project | Try it | What to explore |
 |---|---|---|
 | Terminal Operations Simulator | [Open the guided tour](https://phlppgdfry.github.io/terminal-operating-system-sim/?tour) | Compare yard strategies, interrupt a crane and change gate capacity in a browser simulation. |
-| PortPulse | [Open the interactive demo](https://phlppgdfry.github.io/portpulse/) | Explore terminal waiting times, congestion and contractor comparisons. |
+| PortPulse | [Open the interactive demo](https://phlppgdfry.github.io/portpulse/) | Analyse a visit CSV locally, filter UTC dates/shifts and download reports; synthetic terminal scenarios stay separate. |
 
 These links open the standalone projects. Their current versions may differ from the snapshots collected here. They are demonstrations and portfolio work.
 
