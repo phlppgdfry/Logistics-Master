@@ -74,6 +74,9 @@ jobs:
         run: npm ci --ignore-scripts --no-fund --no-audit
       - name: Audit production and development dependencies
         run: npm audit --audit-level=low
+      - name: Check PortPulse code and CSV calculations
+        if: matrix.directory == 'tools/portpulse'
+        run: npm run lint && npm run test:unit
       - name: Generate the local Prisma client
         if: matrix.prisma
         run: ./node_modules/.bin/prisma generate

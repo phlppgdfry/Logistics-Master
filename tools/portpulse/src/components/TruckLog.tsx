@@ -32,7 +32,7 @@ export function TruckLog() {
     <div className="bg-[#111827] rounded-xl border border-white/5 p-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
-          <h2 className="text-sm font-semibold text-white">Live truck events</h2>
+          <h2 className="text-sm font-semibold text-white">Voorbeeldbezoeken</h2>
           <p className="text-xs text-slate-500 mt-0.5">
             {recentTrucks.length} trucks ·
             <span className="text-amber-400 ml-1">{waiting} wachtend</span> ·
@@ -47,6 +47,7 @@ export function TruckLog() {
             <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
               type="text"
+              aria-label="Zoek truckevents"
               placeholder="Zoek kenteken of contractor..."
               value={search}
               onChange={e => setSearch(e.target.value)}
@@ -71,6 +72,7 @@ export function TruckLog() {
 
           {/* Gate filter */}
           <select
+            aria-label="Filter gate"
             value={gateF}
             onChange={e => setGateF(e.target.value as GateFilter)}
             className="text-xs bg-white/5 border border-white/10 rounded-lg px-2.5 py-1.5 text-slate-400 focus:outline-none focus:border-cyan-500/50 cursor-pointer"

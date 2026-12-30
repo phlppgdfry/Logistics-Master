@@ -15,7 +15,7 @@ export function LiveBottlenecks() {
     <div className="bg-[#111827] rounded-xl border border-white/5 p-5 flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-sm font-semibold text-white">Live bottlenecks</h2>
+          <h2 className="text-sm font-semibold text-white">Voorbeeldknelpunten</h2>
           <p className="text-xs text-slate-500 mt-0.5">{bottlenecks.length} actieve verstoringen</p>
         </div>
         <div className="w-2 h-2 bg-red-400 rounded-full animate-pulse" />
