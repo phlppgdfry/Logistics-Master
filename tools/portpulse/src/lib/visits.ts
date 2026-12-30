@@ -16,7 +16,7 @@ export const SAMPLE_CSV = `${COLUMNS.join(',')}\nvisit-001,Voorbeeld Noord,2026-
 
 // Bounded RFC-style CSV reader: comma or semicolon, quoted cells and CRLF/LF.
 function readCsv(text: string): string[][] {
-  const firstLine = text.split(/\r?\n/, 1)[0];
+  const firstLine = text.trimStart().split(/\r\n|\r|\n/, 1)[0];
   const delimiter = firstLine.includes(';') ? ';' : ',';
   const rows: string[][] = [];
   let row: string[] = [], cell = '', quoted = false, closed = false;

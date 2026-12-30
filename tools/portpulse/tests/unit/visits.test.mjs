@@ -8,7 +8,7 @@ test('known fixture totals, nearest-rank p95 and service duration', () => {
   assert.deepEqual(summarize(parseVisits(SAMPLE_CSV)), { count: 3, totalWait: 60, avgWait: 20, p95Wait: 30, avgService: 100 / 3 });
 });
 test('semicolon, BOM, CRLF and escaped quotes are supported', () => {
-  const visits = parseVisits('\uFEFF' + header.replaceAll(',', ';') + '\r\n' + row.replace('North', '"North; ""Company"""').replace('one,', 'one;').replaceAll(',2026', ';2026'));
+  const visits = parseVisits('\uFEFF\r\n\r\n' + header.replaceAll(',', ';') + '\r\n' + row.replace('North', '"North; ""Company"""').replace('one,', 'one;').replaceAll(',2026', ';2026'));
   assert.equal(visits[0].contractor, 'North; "Company"');
 });
 test('quoted newlines are parsed but rejected in identifiers', () => {
